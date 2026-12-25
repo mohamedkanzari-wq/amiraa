@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amira Ben Salem, Architect | Atelier Zellige</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2ef;--ink:#1d1c1a;--mute:#66625c;--card:rgba(255,255,255,.86);--lamp:#c58a3d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#191a1c;--ink:#ecebe7;--mute:#aaa69f;--card:rgba(34,35,38,.88);color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 5vw;background:var(--card);border-bottom:1px solid var(--ink)}
+a{color:inherit}nav a{text-decoration:none;margin-left:18px}nav b{font-weight:500}
+main{position:relative;z-index:1;padding:0 5vw}
+section{min-height:130vh;padding:18vh 0;max-width:520px}
+.box{background:var(--card);border:1px solid var(--ink);padding:28px;box-shadow:8px 8px 0 -4px var(--bg),8px 8px 0 -3px var(--mute)}
+h1{font-weight:300;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05}
+h2{font-weight:300;font-size:2.2rem;margin-bottom:12px}h3{font-weight:500;font-size:1.05rem}
+.note{font:500 1.35rem Caveat,cursive;color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit;background:transparent;border:1px solid var(--ink);padding:8px 14px}
+button{cursor:pointer}button:hover,button.on{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+input,textarea{display:block;width:100%;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.p{border:1px solid var(--mute);padding:10px;cursor:pointer;background:var(--card)}
+.p svg{width:100%;height:110px}
+.p polygon{fill:var(--bg);stroke:var(--mute);stroke-width:.7;transition:fill .7s}
+.p:hover polygon,.p:focus polygon,.p.open polygon{fill:var(--c)}
+.p p{display:none;font-size:.9rem}.p.open p{display:block}
+dt{font-weight:500;margin-top:10px}
+#hud{position:fixed;right:16px;bottom:16px;z-index:3;background:var(--card);border:1px solid var(--ink);padding:8px 14px;width:220px;font-size:.85rem}
+#bar{height:3px;background:var(--lamp);width:0;margin-top:5px}
+@media(max-width:800px){section{min-height:170vh}nav a{margin:0 12px 0 0}#hud{width:170px}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="A townhouse being built as you scroll"></canvas>
+<nav><b>Atelier Zellige Architecture</b><span><a href="#projects">Projects</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></span></nav>
+<main>
+<section id="home">
+ <h1>Amira Ben Salem</h1>
+ <p>Senior Principal Architect in Manouba, Tunisia. Sustainable urban housing, adaptive reuse of historic buildings and passive cooling design.</p>
+ <p class="note">Scroll slowly and build the house, brick by brick.</p>
+ <button id="play">Watch it build</button>
+</section>
+<section id="projects"><div class="box">
+ <h2>Selected projects</h2>
+ <p class="note">Sample projects. Hover to colour, click for the story.</p>
+ <div id="filters"></div><div class="grid" id="list"></div>
+</div></section>
+<section id="about"><div class="box">
+ <h2>About</h2>
+ <p>I design homes that stay cool with shade, thick walls and cross-ventilation, and I give old buildings a second life before proposing new ones.</p>
+ <dl>
+ <dt>Born</dt><dd>April 14, 1989 (37 years old), Tunisian</dd>
+ <dt>Role</dt><dd>Senior Principal Architect, Atelier Zellige Architecture</dd>
+ <dt>Education</dt><dd>National Diploma of Architect, ENA — École Nationale d'Architecture et d'Urbanisme de Tunis, 2014</dd>
+ <dt>Specialties</dt><dd>Sustainable urban housing, adaptive reuse of historic buildings, passive cooling design</dd>
+ <dt>Languages</dt><dd>Arabic (native), French (fluent), English (professional)</dd>
+ <dt>License number</dt><dd>OAT-2016-04821</dd>
+ </dl>
+</div></section>
+<section id="services"><div class="box">
+ <h2>Services</h2>
+ <h3>Architectural design</h3><p>From first sketch to detailed drawings.</p>
+ <h3>Permit drawings</h3><p>Complete files for building authorisation.</p>
+ <h3>Site supervision</h3><p>Regular visits to check quality and schedule.</p>
+ <h3>Renovation and reuse</h3><p>Surveys, repairs and new uses for old buildings.</p>
+ <h3>3D visualisation</h3><p>See your space before it is built.</p>
+</div></section>
+<section id="contact"><div class="box">
+ <h2>Contact</h2>
+ <p>14 Rue de l'Olivier, App. 4, 2010 Manouba, Tunisia<br>
+ <a href="tel:+21600000000">+216 00 000 000</a><br>
+ <a href="mailto:amira.bensalem@atelier-zellige.example">amira.bensalem@atelier-zellige.example</a><br>
+ <a href="https://www.atelier-zellige.example">www.atelier-zellige.example</a><br>
+ <a href="https://linkedin.com/in/amira-ben-salem-arch-example">linkedin.com/in/amira-ben-salem-arch-example</a></p><br>
+ <form id="f"><input id="n" placeholder="Your name" aria-label="Your name" required><textarea id="m" rows="4" placeholder="Tell me about your project" aria-label="Your project" required></textarea><button>Open email draft</button></form>
+</div></section>
+</main>
+<div id="hud" aria-live="off"><span id="stage"></span><div id="bar"></div></div>
+<script>
+const $=id=>document.getElementById(id), cv=$('cv'), g=cv.getContext('2d');
+const iso=(x,y,z)=>[x*.9+y*.75, x*.28-y*.45-z];
+const P=[], stages=[];
+const quad=(x,y,z,w,h,f,s='#4a4036')=>({p:[[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],f,s});
+const side=(x,y,z,d,h,f,s='#4a4036')=>({p:[[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]],f,s});
+const flat=(x,y,z,w,d,f,s='#222')=>({p:[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],f,s});
+const box=(x,y,z,w,d,h,c=['#d9d5cd','#b9b4aa','#e9e6df'])=>[quad(x,y,z,w,h,c[0]),side(x+w,y,z,d,h,c[1]),flat(x,y,z+h,w,d,c[2])];
+function stage(name,a,b,items,from){stages.push({name,a});items.forEach((s,i)=>P.push({s:[s].flat(),t:a+(b-a)*i/items.length,from}))}
+
+let L=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++)L.push(box(i*2,j*2,-.4,2,2,.4));
+L.sort((a,b)=>b[0].p[0][1]-a[0].p[0][1]);
+stage('Foundation',.05,.11,L,[0,0,5]);
+L=[];const clay=['#a98566','#b39072','#9e7a5d','#b8977a'];
+for(let r=0;r<30;r++){const z=r*.4,o=r%2*.5;
+ for(let x=10-o;x>-1;x-=1){const a=Math.max(x-1,0),b=Math.min(x,10);if(b>a&&a<6.5)L.push(quad(a,0,z,Math.min(b,6.5)-a,.4,clay[(r*7+L.length)%4]))}
+ for(let y=1.2-o;y<6;y+=1){const a=Math.max(y,1.2),b=Math.min(y+1,6);if(b>a)L.push(side(10,a,z,b-a,.4,'#7d634e'))}}
+stage('Brickwork',.11,.55,L,[-2,-3,4]);
+L=[];for(const z of[2,5.2,8.4])for(const x of[.6,2.6,4.6]){if(z==2&&x>4)continue;
+ L.push([quad(x-.15,0,z-.2,1.4,.2,'#ddd6c8'),quad(x,0,z,1.1,2.1,'#26282b','#111'),quad(x+.52,0,z,.06,2.1,'#8d8a84',0),quad(x,0,z+1.3,1.1,.06,'#8d8a84',0)])}
+stage('Windows',.55,.64,L,[0,-6,1]);
+L=[];for(let k=0;k<3;k++){const z=k*4;
+ L.push(box(6.5,-.6,z,3.5,.6,.3,['#232323','#161616','#333']));
+ L.push([quad(6.6,0,z+.3,3.4,3.7,'#f2c57c',0),side(10,0,z+.3,1.2,3.7,'#d9a45c',0)]);
+ L.push([...box(7,-.3,z+.3,1.8,.2,.8,['#8a5a36','#6b4529','#a97048']),...box(9.1,-.3,z+.3,.5,.2,1.4,['#4d5a45','#3b4635','#66755b']),quad(7.3,0,z+2.2,1.2,.9,'#7b5a3f')]);
+ for(let i=0;i<3;i++)L.push(quad(6.5+i*3.5/3,-.6,z+.3,3.5/3,3.7,'rgba(255,224,170,.18)','#151515'));
+ L.push([side(10,-.6,z+.3,1.8,3.7,'rgba(255,224,170,.2)','#151515'),side(10,.3,z+.3,0,3.7,0,'#151515')])}
+stage('Glass bay, floor by floor',.64,.80,L,[3,-4,2]);
+L=[flat(0,0,12,6.5,6,'#cfccc5'),flat(6.5,-.6,12.3,3.5,6.6,'#c4c1ba'),
+ box(0,0,12,6.5,.25,.45,['#2a2a2a','#1b1b1b','#444']),box(6.5,-.6,12,3.5,.3,.6,['#2a2a2a','#1b1b1b','#444']),box(9.75,-.3,12,.25,6.3,.6,['#2a2a2a','#1b1b1b','#444']),
+ box(1,3,12,1.5,1.5,1.2,['#3c3e40','#292a2c','#55575a']),box(3,3.5,12,1,1,1.5,['#3c3e40','#292a2c','#55575a'])];
+stage('Roof and terrace',.80,.86,L,[0,0,7]);
+const ball=(x,y,z,r,f)=>({c:[x,y,z],r,f});
+L=[[quad(4.4,0,1.6,1.7,3,'#1f1b18'),quad(4.55,0,1.8,1.4,2.6,'#e7b466')]];
+for(let i=0;i<6;i++)L.push(box(4.2,-.5*(i+1),0,2.2,.5,1.6-i*.27));
+L.push([ball(4.1,-.3,3.9,.3,'#fff1c9')],[ball(6.3,-.8,3.9,.3,'#fff1c9')]);
+stage('Entrance and stairs',.86,.92,L,[0,-4,1]);
+const tree=(x,y)=>{const t=[quad(x,y,0,.15,2,'#4d3b2c',0)];for(let i=0;i<45;i++)t.push(ball(x+Math.sin(i*7)*1.1*Math.cos(i),y,2.6+Math.cos(i*3)*1.1,.3,['#55663f','#6f7f52','#3f4f33'][i%3]));return t};
+const man=(x,y)=>[quad(x,y,0,.25,.9,'#222',0),ball(x+.12,y,1.15,.17,'#222')];
+stage('Trees and people',.92,.97,[tree(1.5,-2),tree(10.3,-1.8),man(3,-3.6),man(7.8,-3.3),man(8.4,-3.3)],[0,0,3]);
+
+let W,H,S,ox,oy,cur=0;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const m=W<800;S=Math.min(W/(m?17:32),H/23);ox=m?W*.14:W*.54;oy=H*(m?.8:.77)}
+const pt=(x,y,z)=>{const[a,b]=iso(x,y,z);return[ox+a*S,oy+b*S]};
+function line(pts,k=1,dash=[]){if(k<=0)return;g.setLineDash(dash);g.beginPath();const q=pts.map(p=>pt(...p));g.moveTo(...q[0]);
+ for(let i=1;i<q.length;i++){const f=Math.min(1,Math.max(0,k*(q.length-1)-i+1));if(f)g.lineTo(q[i-1][0]+(q[i][0]-q[i-1][0])*f,q[i-1][1]+(q[i][1]-q[i-1][1])*f)}g.stroke();g.setLineDash([])}
+function note(text,at,to,a){if(cur<a)return;g.globalAlpha=Math.min(1,(cur-a)*20)*.8;line([to,at],1,[3,4]);const[x,y]=pt(...at);g.font=`500 ${Math.max(14,S*.7)}px Caveat,cursive`;g.fillText(text,x-20,y-5);g.globalAlpha=1}
+function draw(){
+ const ink=getComputedStyle(document.body).color;g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle=ink;g.lineWidth=.7;
+ g.globalAlpha=.35;const k=.3+cur*14;
+ for(const y of[-4,-5.2,6])line([[-9,y,-.4],[17,y,-.4]],k);
+ for(let x=0;x<=10;x+=2){line([[x,-1.5,-.4],[x,7,-.4]],k,[2,5]);}
+ for(const z of[0,12,13])line([[-6,0,z],[0,0,z]],k-.2);
+ line([[-6,0,0],[-6,0,13]],k);
+ for(const z of[2,5.2,8.4])for(const x of[-4.8,-3.2,-1.6])line([[x,0,z],[x+1,0,z],[x+1,0,z+2],[x,0,z+2],[x,0,z]],k-.3);
+ g.globalAlpha=Math.max(.15,.8-cur);
+ for(const y of[0,6])line([[0,y,0],[10,y,0],[10,y,12],[0,y,12],[0,y,0]],k,[6,4]);
+ for(const x of[0,10])for(const z of[0,12])line([[x,0,z],[x,6,z]],k,[6,4]);
+ g.globalAlpha=1;
+ for(const o of P){let q=Math.min(1,(cur-o.t)/.025);if(q<=0)continue;const r=(1-q)**3,[dx,dy,dz]=o.from;g.globalAlpha=Math.min(1,q*2);
+  for(const s of o.s){g.beginPath();
+   if(s.c){const[x,y]=pt(s.c[0]+dx*r,s.c[1]+dy*r,s.c[2]+dz*r);g.arc(x,y,s.r*S,0,7);g.fillStyle=s.f;g.fill();continue}
+   s.p.forEach((p,i)=>g[i?'lineTo':'moveTo'](...pt(p[0]+dx*r,p[1]+dy*r,p[2]+dz*r)));g.closePath();
+   if(s.f){g.fillStyle=s.f;g.fill()}if(s.s){g.strokeStyle=s.s;g.stroke()}}}
+ g.globalAlpha=1;g.strokeStyle=g.fillStyle=ink;
+ note('12.00 m',[-3,0,14],[0,0,12],.02);
+ note('thick brick walls keep heat out',[-4,0,15.5],[2,0,10],.3);
+ note('shaded, deep-set windows',[11,4,13.8],[5,0,10],.6);
+ note('evening light',[14,0,8],[10,0,6],.76);
+ note('roof terrace',[5,6,16],[3,3,12],.85);
+}
+function loop(){const max=document.documentElement.scrollHeight-innerHeight,t=Math.min(1,scrollY/max/.96);
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;cur=still?t:cur+(t-cur)*.09;draw();
+ const s=[...stages].reverse().find(s=>cur>=s.a);
+ $('stage').textContent=cur>.985?'House complete':`${s?s.name:'Drawing the plan'}, ${Math.round(cur*100)}%`;$('bar').style.width=cur*100+'%';requestAnimationFrame(loop)}
+addEventListener('resize',size);size();loop();
+
+let playing=0;
+$('play').onclick=()=>{document.documentElement.style.scrollBehavior='auto';playing=1;(function go(){if(!playing)return;scrollBy(0,Math.max(4,document.body.scrollHeight/1100));if(scrollY+innerHeight<document.body.scrollHeight-4)requestAnimationFrame(go)})()};
+['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,ev=>{if(ev.target!=$('play')){playing=0;document.documentElement.style.scrollBehavior=''}},{passive:true}));
+
+const projects=[
+['Dar Yasmine','Reuse','Tunis Medina, 2023, 310 m², built','A worn courtyard house turned into a family home, keeping its arches and tiles.','#d9b48a'],
+['Olivier Courtyards','Housing','Manouba, 2025, 1,850 m², under construction','Apartments around shaded patios so every unit gets cross-ventilation.','#b9c4a5'],
+['Breeze House','Passive cooling','Sidi Bou Said, 2021, 220 m², built','A wind-facing plan and deep shutters reduce the need for air conditioning.','#a9c3d1'],
+['School Studios','Reuse','Bizerte, 2022, 640 m², concept','An old school reimagined as shared workshops.','#d6a999'],
+['Garden Row','Housing','Ariana, 2020, 900 m², built','Compact townhouses with private gardens and rainwater storage.','#cdc391'],
+['Wind Tower Pavilion','Passive cooling','Tozeur, 2024, 140 m², concept','A small public shelter cooled by a modern wind tower.','#e0bd7d']];
+const poly=a=>`<polygon points="${a.map(p=>iso(...p).map(v=>v*10))  .join(' ')}"/>`;
+const cube=(x,y,z,w,d,h)=>[quad(x,y,z,w,h),side(x+w,y,z,d,h),flat(x,y,z+h,w,d)].map(f=>poly(f.p)).join('');
+const room=i=>`<svg viewBox="-5 -75 130 110" aria-hidden="true">${poly(flat(0,0,0,8,6).p)+poly(quad(0,6,0,8,4).p)+poly(side(0,0,0,6,4).p)+cube(1,4,0,3+i%3,1.3,1)+cube(5,1+i%2,0,2,2,.7+i%3*.4)+cube(1,1,0,2,1.5,.6)}</svg>`;
+function show(cat){$('list').innerHTML=projects.map((p,i)=>cat=='All'||p[1]==cat?`<article class="p" tabindex="0" style="--c:${p[4]}">${room(i)}<h3>${p[0]}</h3><small>${p[2]}</small><p>${p[3]} Role: lead architect.</p></article>`:'').join('');
+ [...$('filters').children].forEach(b=>b.classList.toggle('on',b.textContent==cat))}
+['All','Housing','Reuse','Passive cooling'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);$('filters').append(b)});show('All');
+$('list').onclick=e=>e.target.closest('.p')?.classList.toggle('open');
+$('list').onkeydown=e=>{if(e.key=='Enter')e.target.classList.toggle('open')};
+$('f').onsubmit=e=>{e.preventDefault();location.href=`mailto:amira.bensalem@atelier-zellige.example?subject=${encodeURIComponent('Project enquiry from '+$('n').value)}&body=${encodeURIComponent($('m').value)}`};
+</script>
+</body>
+</html>
